@@ -1,4 +1,6 @@
 import express from "express";
+import config from "./config/config.js";
+import userRoute from "./routes/user.routes.js"
 
 const app = express();
 
@@ -10,8 +12,9 @@ app.get("/about" , (req , res)=>{
     res.send("About page")
 })
 
+app.use("/", userRoute)
 
 
-app.listen(8000, ()=>{
-    console.log("Server is running..")
+app.listen(config.port, ()=>{
+    console.log(`Server running at port ${config.port}...`);
 })
